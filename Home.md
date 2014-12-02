@@ -1,4 +1,40 @@
 Welcome to the strands_karl wiki!
 
-Current Todos:
+Here are some todos we need to work on. For each of them we already have a header with some pointers showing you where to look for info or what to try first. If you got the info from some other site, also put a link there, so we know where to check if something stops working. Please to try do them in the listed order, as this list is sorted based on easiness and importance. 
+
+### Starting the robot
+Start up the robot, like for the marathon, but without the reporter. 
+* Update the system as in update and dist-upgrade. Also remember to do this on both side pcs.
+* Which things to launch. (look [here](https://github.com/lucasb-eyer/strands_karl/blob/master/scripts/marathon.bash) for ideas)
+* What does each of them do.
+
+### People Perception
 Get people perception running. I.e. make sure you can see the output of the upper body detector and the output of the tracker. 
+* What to start.
+* How to show the upper body detector.
+* How to show the tracker output.
+
+### Debug No-go map problems
+Debug the [no-go map problem](https://github.com/strands-project/strands_movebase/issues/24). Apparently we cannot have a nogo map and a normal costmap at the same time, check also the [original issue](https://github.com/strands-project/strands_navigation/issues/152).
+
+### Follow navigation issue and report
+Keep track of this [issue](https://github.com/strands-project/strands_movebase/issues/27) and see if something comes up. 
+* Try out possible bug fixes
+* Report results in the issue and post a short summary plus link here. 
+
+### Data playback from mongodb
+Playback data from the mongodb, right now there are video streams and 3d meta room stored. We want to retrieve this data so we can work with. 
+* How to play back the video. (Look at [this](https://github.com/strands-project/data_compression/tree/hydro-devel/mongodb_openni_compression))
+* How to get the pcl pointclouds from the meta room, both intermediate and complete clouds. (Check [here](https://github.com/strands-project/strands_3d_mapping) for initial info.)
+
+### Data replication
+Data replication from Karl to our Server. (For this we need to setup the server.) All the things are stored in a mongodb on the main pc, but this is (and will always again be) full so we need to move the data to another server.
+
+### Setup a recording routine
+* Clear up space from the robot by dumping the database. 
+* Create a new map. (if needed)
+* Setup waypoints at useful positions. (We will talk about this.)
+* Create a task that will go to (some of) the waypoints and records some information about humans there, as in a video stream, including the output of the upper body detector and the tracker, with time and location. 
+
+### Output Tracking bounding boxes in image space
+Currently the bounding boxes are published in 3D coordinates. Some people need them in 2D image coordinates. This info is being computed already, but it needs to be published to a topic as well. Check out [this](https://github.com/strands-project/strands_perception_people/issues/116).
