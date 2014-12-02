@@ -4,11 +4,8 @@ Here are some todos we need to work on. For each of them we already have a heade
 
 ### Starting the robot
 Start up the robot, like for the marathon, but without the reporter. 
-* Update the system as in update and dist-upgrade. Also remember to do this on both side pcs.
-* Fork strands_karl repo from Lucas.
-* Pull to catkin workspace. 
-* Which things to launch. (look [here](https://github.com/lucasb-eyer/strands_karl/blob/master/scripts/marathon.bash) for ideas)
-* What does each of them do.
+* Update the system with `sudo apt-get update` and `sudo apt-get dist-upgrade`
+* Which things to launch: new tmux launchfile [here](https://github.com/vonovak/strands_karl/blob/master/launch/karl_bringup.bash) (look [here](https://github.com/lucasb-eyer/strands_karl/blob/master/scripts/marathon.bash) for original)
 
 ### People Perception
 Get people perception running. I.e. make sure you can see the output of the upper body detector and the output of the tracker. 
