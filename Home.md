@@ -10,7 +10,7 @@ Start up the robot, like for the marathon, but without the reporter.
 ### People Perception
 Get people perception running. I.e. make sure you can see the output of the upper body detector and the output of the tracker. 
 * Run: `roslaunch perception_people_launch people_tracker_robot.launch` which will launch multiple nodes from `strands_perception_people`. Note that launching just the `upper_body_detector` does not seem to work, i.e. the node is running and advertising the detection topic, but not broadcasting any messages.
-* To show the upper body detector: run rviz and display the point cloud from head xtion and the `/upper_body_detector/marker_array` topic which shows the detector output (in the form of green cube around the person's shoulders).
+* To show the upper body detector: run rviz and display the PointCloud2 from head xtion and the `/upper_body_detector/marker_array` topic which contains the detector output. In Rviz, the tracker output is visualized in the form of green cube around the person's shoulders.
 * How to show the tracker output.
 
 ### Debug No-go map problems
