@@ -5,12 +5,12 @@ Here are some todos we need to work on. For each of them we already have a heade
 ### Starting the robot
 Start up the robot, like for the marathon, but without the reporter. 
 * Update the system with `sudo apt-get update` and `sudo apt-get dist-upgrade`
-* Which things to launch: new tmux launchfile [here](https://github.com/vonovak/strands_karl/blob/master/launch/karl_bringup.bash) (look [here](https://github.com/lucasb-eyer/strands_karl/blob/master/scripts/marathon.bash) for original)
+* Which things to launch: new tmux launchfile: `~/overlay/src/strands_karl/scripts/karl_bringup.bash` will be [here](https://github.com/vonovak/strands_karl/blob/master/launch/karl_bringup.bash) (look [here](https://github.com/lucasb-eyer/strands_karl/blob/master/scripts/marathon.bash) for original)
 
 ### People Perception
 Get people perception running. I.e. make sure you can see the output of the upper body detector and the output of the tracker. 
-* What to start.
-* How to show the upper body detector.
+* Run: `roslaunch perception_people_launch people_tracker_robot.launch` which will launch multiple nodes from `strands_perception_people`. Note that launching just the `upper_body_detector` does not seem to work, i.e. the node is running and advertising the detection topic, but not broadcasting any messages.
+* To show the upper body detector: run rviz and display the point cloud from head xtion and the `/upper_body_detector/marker_array` topic which shows the detector output (in the form of green cube around the person's shoulders).
 * How to show the tracker output.
 
 ### Debug No-go map problems
