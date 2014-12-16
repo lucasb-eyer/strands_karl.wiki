@@ -17,9 +17,8 @@ Get people perception running. I.e. make sure you can see the output of the uppe
 Debug the [no-go map problem](https://github.com/strands-project/strands_movebase/issues/24). Apparently we cannot have a nogo map and a normal costmap at the same time, check also the [original issue](https://github.com/strands-project/strands_navigation/issues/152).
 
 ### Follow navigation issue and report
-Keep track of [strands_movebase#27](https://github.com/strands-project/strands_movebase/issues/27) and [strands_movebase#30](https://github.com/strands-project/strands_movebase/pull/30) and see if something comes up. 
-* Try out possible bug fixes
-* Report results in the issue and post a short summary plus link here. 
+Keep track of [strands_movebase#27](https://github.com/strands-project/strands_movebase/issues/27) and [strands_movebase#30](https://github.com/strands-project/strands_movebase/pull/30) and see if something comes up:
+* strands_movebase#30 is an update that contained updated params for strands_movebase. We tested the new params by having Carl go to the FreedomLookout (where he always used to fail) and he got there! The pull request was therefore merged.
 
 ### Data playback from mongodb
 Playback data from the mongodb, right now there are video streams and 3d meta room stored. We want to retrieve this data so we can work with. 
