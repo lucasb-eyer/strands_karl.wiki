@@ -22,7 +22,13 @@ Keep track of [strands_movebase#27](https://github.com/strands-project/strands_m
 
 ### Data playback from mongodb
 Playback data from the mongodb, right now there are video streams and 3d meta room stored. We want to retrieve this data so we can work with. 
-* How to play back the video. (Look at [this](https://github.com/strands-project/data_compression/tree/hydro-devel/mongodb_openni_compression))
+* How to play back the video:
+
+Run `rosrun mongodb_store mongodb_play.py /head_xtion_compressed_rgb_compressed /head_xtion_compressed_depth_libav` to play all the entries from the mongodb store, chronologically ordered. You can also use parameters specifying the start and end `Datetime`s of the playback like so: `rosrun mongodb_store mongodb_play.py -s 21/11/14 22:30 -e 21/11/14 22:32 /head_xtion_compressed_rgb_compressed /head_xtion_compressed_depth_libav`.
+To be able to visialize the depth image in Rviz, run `rosrun image_transport republish libav in:=/head_xtion_compressed_depth _image_transport:=libav  w out:=/head_xtion/depth/image_raw`. To see the video and depth map in Rviz, open it up and add two 'Image' blocks (one for each topic) and set them up to listen to the right topics.
+
+If you want to see on what dates there are some entries in the mongodb, go to the `roslog` database and run  `db.head_xtion_compressed_depth_libav.find({ "_meta.inserted_at": { $gte: new ISODate("2014-11-28T22:13:01.31Z") }}, {"_meta.inserted_at": 1})`
+
 * How to get the pcl pointclouds from the meta room, both intermediate and complete clouds. (Check [here](https://github.com/strands-project/strands_3d_mapping) for initial info.)
 
 ### Data replication
