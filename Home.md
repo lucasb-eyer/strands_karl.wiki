@@ -5,7 +5,10 @@ Here are some todos we need to work on. For each of them we already have a heade
 ### Starting the robot
 Start up the robot, like for the marathon, but without the reporter. 
 * Update the system with `sudo apt-get update` and `sudo apt-get dist-upgrade`
-* Run new tmux file: `~/overlay/src/strands_karl/scripts/karl_bringup.bash` will be [here](https://github.com/vonovak/strands_karl/blob/master/scripts/karl_bringup.bash) (look [here](https://github.com/lucasb-eyer/strands_karl/blob/master/scripts/marathon.bash) for original)
+* Run new tmux file: `~/overlay/src/strands_karl/scripts/karl_bringup.bash` also available [here](https://github.com/vonovak/strands_karl/blob/master/scripts/karl_bringup.bash) (look [here](https://github.com/lucasb-eyer/strands_karl/blob/master/scripts/marathon.bash) for original)
+
+### Running xtions without the [openni_wrapper](https://github.com/strands-project/openni_wrapper)
+The wrapper we currently use hides certain parameters of the xtion cams. These params can be used to fine-tune the xtion output and can come in handy. To enable their usage, run `roslaunch openni2_launch openni2.launch camera:=head_xtion  rgb_frame_id:=/head_xtion_rgb_optical_frame depth_frame_id:=/head_xtion_rgb_optical_frame publish_tf:=false` on `bruxelles` and `roslaunch openni2_launch openni2.launch camera:=chest_xtion rgb_frame_id:=/chest_xtion_rgb_optical_frame depth_frame_id:=/chest_xtion_rgb_optical_frame publish_tf:=false` on `amsterdam`. 
 
 ### People Perception
 Get people perception running. I.e. make sure you can see the output of the upper body detector and the output of the tracker. 
