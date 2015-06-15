@@ -17,7 +17,7 @@ Get people perception running. I.e. make sure you can see the output of the uppe
 * The tracker output is advertised on `/people_tracker/marker_array` Note that karl_navigation has to be launched to get the tracker output.
 
 ### Debug No-go map problems
-Debug the [no-go map problem](https://github.com/strands-project/strands_movebase/issues/24). Apparently we cannot have a nogo map and a normal costmap at the same time, check also the [original issue](https://github.com/strands-project/strands_navigation/issues/152).
+Debug the [no-go map problem](https://github.com/strands-project/strands_movebase/issues/24)[issue solved]. Apparently we cannot have a nogo map and a normal costmap at the same time, check also the [original issue](https://github.com/strands-project/strands_navigation/issues/152).
 
 ### Follow navigation issue and report
 Keep track of [strands_movebase#27](https://github.com/strands-project/strands_movebase/issues/27) and [strands_movebase#30](https://github.com/strands-project/strands_movebase/pull/30) and see if something comes up:
