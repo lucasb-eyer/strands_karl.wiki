@@ -28,6 +28,8 @@ Playback data from the mongodb, right now there are video streams and 3d meta ro
 * How to play back the video:
 
 Run `rosrun mongodb_store mongodb_play.py /head_xtion_compressed_rgb_compressed /head_xtion_compressed_depth_libav` to play all the entries from the mongodb store, chronologically ordered. You can also use parameters specifying the start and end `Datetime`s of the playback like so: `rosrun mongodb_store mongodb_play.py -s "21/11/14 22:30" -e "21/11/14 22:32" /head_xtion_compressed_rgb_compressed /head_xtion_compressed_depth_libav`.
+NOTE that the -s and -e params will only be available if Vojta's pull request is merged.
+
 To be able to visialize the depth image in Rviz, run `rosrun image_transport republish libav in:=/head_xtion_compressed_depth _image_transport:=libav raw out:=/head_xtion/depth/image_raw`. To see the video and depth map in Rviz, open it up and add two 'Image' blocks and have them listen to the two topics.
 
 If you want to see on what dates there are some entries in the mongodb, check out the `roslog` database with the mongo shell and run `db.head_xtion_compressed_depth_libav.find({ "_meta.inserted_at": { $gte: new ISODate("2014-11-28T22:13:01.31Z") }}, {"_meta.inserted_at": 1})` - this will find all entries after or on the specified date and return only the dates of the matching records.
