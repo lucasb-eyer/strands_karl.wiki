@@ -50,3 +50,13 @@ Currently the bounding boxes are published in 3D coordinates. Some people need t
 
 ### DWA planner
 Setting the `forward_point_distance` parameter to 0 improves how the robot is turning on the spot. Instead of oscillating left and right in some situations, it makes a full ~180 deg. turn. Also, increasing `angular_sim_granularity` to about 0.4 seems to make the robot on-the-spot rotations a bit less jerky.
+
+### [Work toward associating MDL tracker and UBD output] (https://github.com/strands-project/strands_perception_people/pull/148#issuecomment-79177916)
+
+When opening the MDL tracker source code in eclipse, it is not hard to see how the information from UBD messages is stored and passed around. If you want to dig into the code, the IDE will help with quick navigation, refactoring and searching for references `(ctrl+g)`.
+
+To associate output of MDL and UBD, the changes were made to `Detections.h(.cpp)` where all the UBD detections are stored, including the sequence nr. from UBD message and their index (index in the arrays within UBD messages). Next, changes are in `Hypo.h(.cpp)` which is the data structure whose content is ultimately sent out as a message. The task, simply put, is to get the right sequence nrs. and indices from `Detections` to `Hypo`. Storing the sequence numbers and indices works well (as far as I can tell), the hard part is where in code to retrieve them right. For the retrieval of those pieces of information, you need two `int`s: frame number and detection number (within the frame). 
+
+The method you want to take a look at when trying to associate UDB messages to MDL output, is `Tracker::process_frame(...)`. There, the methods `extend_trajectories` and `make_new_hypos` are called. Later on there is code which is "Fixing the IDs"
+Within `extend_trajectories` and `make_new_hypos`, a kalman filter is used that, I suppose, should tell me the index of the detection within a frame which is used to extend/create a hypo (hypothesis). However, after editing the code several times, I can't get the output look right (see the linked issue for example problems). Be warned, the entire code has lack of comments/documentation and variable names that don't explain their purpose.
+Good luck :)
