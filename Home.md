@@ -49,4 +49,4 @@ Data replication from Karl to our Server. (For this we need to setup the server.
 Currently the bounding boxes are published in 3D coordinates. Some people need them in 2D image coordinates. This info is being computed already, but it needs to be published to a topic as well. Check out [this](https://github.com/strands-project/strands_perception_people/issues/116).
 
 ### DWA planner
-Setting the `forward_point_distance` parameter to 0 positively improves how the robot is turning on the spot. Instead of oscillating left and right in some situations, it makes a full ~180 deg. turn. Also, increasing `angular_sim_granularity` to about 0.4 seems to make the robot on-the-spot rotations a bit less jerky.
+Setting the `forward_point_distance` parameter to 0 improves how the robot is turning on the spot. Instead of oscillating left and right in some situations, it makes a full ~180 deg. turn. Also, increasing `angular_sim_granularity` to about 0.4 seems to make the robot on-the-spot rotations a bit less jerky.
