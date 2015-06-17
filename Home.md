@@ -60,3 +60,8 @@ To associate output of MDL and UBD, the changes were made to `Detections.h(.cpp)
 The method you want to take a look at when trying to associate UDB messages to MDL output, is `Tracker::process_frame(...)`. There, the methods `extend_trajectories` and `make_new_hypos` are called. Later on there is code which is "Fixing the IDs"
 Within `extend_trajectories` and `make_new_hypos`, a kalman filter is used that, I suppose, should tell me the index of the detection within a frame which is used to extend/create a hypo (hypothesis). However, after editing the code several times, I can't get the output look right (see the linked issue for example problems). Be warned, the entire code has lack of comments/documentation and variable names that don't explain their purpose.
 Good luck :)
+
+### General remarks
+* ros.org has a bunch of good tutorials that are even useful to go through when you had been working with ros for some time, just to refresh your knowledge
+* rviz can display almost anything (more than I thought, at least)
+* terminator with several windows in one tab can make things a lot easier to observe
