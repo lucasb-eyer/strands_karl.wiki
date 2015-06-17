@@ -51,7 +51,7 @@ Currently the bounding boxes are published in 3D coordinates. Some people need t
 ### DWA planner
 Setting the `forward_point_distance` parameter to 0 improves how the robot is turning on the spot. Instead of oscillating left and right in some situations, it makes a full ~180 deg. turn. Also, increasing `angular_sim_granularity` to about 0.4 seems to make the robot on-the-spot rotations a bit less jerky.
 
-### [Work toward associating MDL tracker and UBD output] (https://github.com/strands-project/strands_perception_people/pull/148#issuecomment-79177916)
+### [Work toward associating MDL tracker and UBD output] (https://github.com/strands-project/strands_perception_people/pull/148)
 
 When opening the MDL tracker source code in eclipse, it is not hard to see how the information from UBD messages is stored and passed around. If you want to dig into the code, the IDE will help with quick navigation, refactoring and searching for references `(ctrl+g)`.
 
